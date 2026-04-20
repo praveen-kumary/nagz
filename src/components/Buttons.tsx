@@ -1,15 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import type { ComponentProps } from "react";
+import type { ReactNode } from "react";
 
 const baseMotion = {
-  whileHover: { scale: 1.02 },
-  whileTap: { scale: 0.98 },
+  whileHover: { y: -2 },
+  whileTap: { scale: 0.97 },
   transition: { type: "spring" as const, stiffness: 400, damping: 22 },
 };
 
-type GoldProps = {
-  children: React.ReactNode;
+type Props = {
+  children: ReactNode;
   to?: string;
   href?: string;
   size?: "md" | "lg";
@@ -18,21 +18,27 @@ type GoldProps = {
   className?: string;
 };
 
-export function GoldButton({ children, to, href, size = "md", onClick, type, className = "" }: GoldProps) {
-  const padding = size === "lg" ? "px-9 py-5 text-base" : "px-7 py-4 text-sm";
-  const cls = `inline-flex items-center justify-center gap-2 font-semibold uppercase tracking-wider ${padding} ${className}`;
-  const style = {
-    backgroundColor: "#F0A500",
-    color: "#0A0A0A",
+const fontStack = "Manrope, sans-serif";
+
+export function AmberButton({ children, to, href, size = "md", onClick, type, className = "" }: Props) {
+  const padding = size === "lg" ? "px-14 py-5 text-[13px]" : "px-10 py-4 text-[12px]";
+  const cls = `inline-flex items-center justify-center gap-2 uppercase ${padding} ${className}`;
+  const style: React.CSSProperties = {
+    backgroundColor: "var(--amber)",
+    color: "var(--ink)",
     borderRadius: 0,
-    fontFamily: "DM Sans, sans-serif",
+    fontFamily: fontStack,
+    fontWeight: 700,
+    letterSpacing: "0.16em",
+    border: "none",
   };
-  const hoverStyle = { backgroundColor: "#FFBF47" };
+  const enter = (e: React.MouseEvent<HTMLElement>) => (e.currentTarget.style.backgroundColor = "var(--amber-2)");
+  const leave = (e: React.MouseEvent<HTMLElement>) => (e.currentTarget.style.backgroundColor = "var(--amber)");
 
   if (to) {
     return (
       <motion.div {...baseMotion} className="inline-block">
-        <Link to={to} className={cls} style={style} onMouseEnter={(e) => Object.assign(e.currentTarget.style, hoverStyle)} onMouseLeave={(e) => Object.assign(e.currentTarget.style, { backgroundColor: "#F0A500" })}>
+        <Link to={to} className={cls} style={style} onMouseEnter={enter} onMouseLeave={leave}>
           {children}
         </Link>
       </motion.div>
@@ -40,39 +46,55 @@ export function GoldButton({ children, to, href, size = "md", onClick, type, cla
   }
   if (href) {
     return (
-      <motion.a {...baseMotion} href={href} className={cls} style={style}>
+      <motion.a {...baseMotion} href={href} className={cls} style={style} onMouseEnter={enter} onMouseLeave={leave}>
         {children}
       </motion.a>
     );
   }
   return (
-    <motion.button {...baseMotion} type={type ?? "button"} onClick={onClick} className={cls} style={style}>
+    <motion.button {...baseMotion} type={type ?? "button"} onClick={onClick} className={cls} style={style} onMouseEnter={enter} onMouseLeave={leave}>
       {children}
     </motion.button>
   );
 }
 
-export function OutlineGoldButton({ children, to, href, ...rest }: GoldProps & ComponentProps<"a">) {
-  const cls = "inline-flex items-center justify-center gap-2 font-semibold uppercase tracking-wider px-7 py-4 text-sm";
-  const style = {
+export function OutlineAmberButton({ children, to, href, size = "md" }: Props) {
+  const padding = size === "lg" ? "px-14 py-5 text-[13px]" : "px-10 py-4 text-[12px]";
+  const cls = `inline-flex items-center justify-center gap-2 uppercase ${padding}`;
+  const style: React.CSSProperties = {
     backgroundColor: "transparent",
-    color: "#F0A500",
-    border: "1px solid #F0A500",
+    color: "var(--amber)",
+    border: "1.5px solid var(--amber)",
     borderRadius: 0,
-    fontFamily: "DM Sans, sans-serif",
+    fontFamily: fontStack,
+    fontWeight: 700,
+    letterSpacing: "0.16em",
   };
+  const enter = (e: React.MouseEvent<HTMLElement>) => {
+    e.currentTarget.style.backgroundColor = "var(--amber)";
+    e.currentTarget.style.color = "var(--ink)";
+  };
+  const leave = (e: React.MouseEvent<HTMLElement>) => {
+    e.currentTarget.style.backgroundColor = "transparent";
+    e.currentTarget.style.color = "var(--amber)";
+  };
+
   if (to) {
     return (
       <motion.div {...baseMotion} className="inline-block">
-        <Link to={to} className={cls} style={style}>
+        <Link to={to} className={cls} style={style} onMouseEnter={enter} onMouseLeave={leave}>
           {children}
         </Link>
       </motion.div>
     );
   }
   return (
-    <motion.a {...baseMotion} href={href ?? "#"} className={cls} style={style} {...(rest as object)}>
+    <motion.a {...baseMotion} href={href ?? "#"} className={cls} style={style} onMouseEnter={enter} onMouseLeave={leave}>
       {children}
     </motion.a>
   );
 }
+
+/* Backwards-compat aliases (legacy imports) */
+export const GoldButton = AmberButton;
+export const OutlineGoldButton = OutlineAmberButton;

@@ -6,20 +6,30 @@ import { Footer } from "../components/Footer";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center px-4" style={{ backgroundColor: "#0F0F0F" }}>
+    <div className="flex min-h-screen items-center justify-center px-4" style={{ backgroundColor: "var(--ink)" }}>
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-extrabold" style={{ color: "#F0A500", fontFamily: "Syne, sans-serif" }}>404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-white" style={{ fontFamily: "Syne, sans-serif" }}>Page not found</h2>
-        <p className="mt-2 text-sm" style={{ color: "#888880" }}>
+        <h1 style={{ color: "var(--amber)", fontFamily: "Bebas Neue, sans-serif", fontSize: 120, lineHeight: 1 }}>404</h1>
+        <h2 className="mt-4" style={{ color: "var(--snow)", fontFamily: "Bebas Neue, sans-serif", fontSize: 28 }}>
+          Page Not Found
+        </h2>
+        <p className="mt-3" style={{ color: "var(--fog)", fontFamily: "Manrope, sans-serif", fontSize: 14 }}>
           The page you're looking for doesn't exist.
         </p>
-        <div className="mt-6">
+        <div className="mt-8">
           <Link
             to="/"
-            className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold uppercase tracking-wider"
-            style={{ backgroundColor: "#F0A500", color: "#0A0A0A", borderRadius: 0 }}
+            className="inline-flex items-center px-10 py-4 uppercase"
+            style={{
+              backgroundColor: "var(--amber)",
+              color: "var(--ink)",
+              borderRadius: 0,
+              fontFamily: "Manrope, sans-serif",
+              fontSize: 12,
+              letterSpacing: "0.16em",
+              fontWeight: 700,
+            }}
           >
-            Go home
+            Go Home
           </Link>
         </div>
       </div>
@@ -47,7 +57,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap",
       },
     ],
   }),

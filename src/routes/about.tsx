@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CheckCircle, RefreshCw, User } from "lucide-react";
 import { EyebrowLabel } from "../components/EyebrowLabel";
-import { GoldButton } from "../components/Buttons";
+import { AmberButton } from "../components/Buttons";
 import { Section, FadeUp } from "../components/Section";
 import { ImagePlaceholder } from "../components/ImagePlaceholder";
-import { motion } from "framer-motion";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -17,101 +17,126 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
+const display = "Bebas Neue, sans-serif";
+const body = "Manrope, sans-serif";
+
 function AboutPage() {
   return (
     <>
-      {/* HERO */}
-      <section className="pt-36 pb-20 md:pt-44 md:pb-28" style={{ backgroundColor: "#0F0F0F" }}>
-        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20 items-center">
+      {/* S1 — HERO */}
+      <section className="pt-32 md:pt-40 pb-20 md:pb-28" style={{ backgroundColor: "var(--ink)" }}>
+        <div className="mx-auto max-w-7xl px-6 md:px-12 grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-16 items-center">
           <FadeUp>
-            <EyebrowLabel variant="gold">About Nagz</EyebrowLabel>
-            <h1 className="mt-6 font-extrabold text-white leading-[1.02]" style={{ fontFamily: "Syne, sans-serif", fontSize: "clamp(2.5rem, 5.5vw, 3.75rem)" }}>
-              I Coach Working Professionals<br />Who Are Tired of<br /><span style={{ color: "#F0A500" }}>Starting Over.</span>
+            <EyebrowLabel variant="amber">About Nagz</EyebrowLabel>
+            <h1 className="mt-6" style={{ fontFamily: display, fontSize: "clamp(56px, 8vw, 96px)", lineHeight: 0.95, color: "var(--snow)" }}>
+              I COACH WORKING<br />PROFESSIONALS WHO ARE<br /><span style={{ color: "var(--amber)" }}>TIRED OF STARTING OVER.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed" style={{ color: "#F0EBE1", fontFamily: "DM Sans, sans-serif" }}>
-              Not a fitness influencer. Not a generic online coach. Someone who understands that your schedule is real, your stress is real, and your plan needs to account for both.
+            <p className="mt-7 max-w-xl" style={{ color: "var(--fog)", fontFamily: body, fontWeight: 300, fontSize: 18, lineHeight: 1.7 }}>
+              Not a fitness influencer. Not a generic online coach. Someone who understands that your schedule is real, your stress is real — and your plan needs to account for both.
             </p>
           </FadeUp>
           <FadeUp delay={0.15}>
-            <ImagePlaceholder id="IMG-04" description="Full body portrait, Nagz relaxed stance, dark clean bg, warm but serious" aspect="3/4" />
+            <ImagePlaceholder
+              id="IMG-04"
+              description="Nagz full body, dark clean background, relaxed stance, dark clothing, warm but serious — someone who'll be straight with you"
+              height="640px"
+            />
           </FadeUp>
         </div>
       </section>
 
-      {/* STORY */}
-      <Section bg="white">
-        <div className="grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-16">
+      {/* S2 — STORY */}
+      <Section bg="chalk">
+        <div className="grid lg:grid-cols-[0.7fr_1.3fr] gap-12 lg:gap-16">
           <FadeUp>
-            <EyebrowLabel variant="blue">The Story</EyebrowLabel>
-            <h2 className="mt-5 font-bold leading-[1.05]" style={{ color: "#141414", fontFamily: "Syne, sans-serif", fontSize: "clamp(2rem, 4vw, 3rem)" }}>
-              Why I Do This.
+            <EyebrowLabel variant="cobalt">The Story</EyebrowLabel>
+            <h2 className="mt-6" style={{ fontFamily: display, fontSize: "clamp(48px, 6vw, 64px)", lineHeight: 0.95, color: "var(--ink)" }}>
+              WHY I DO THIS.
             </h2>
           </FadeUp>
-          <div className="lg:border-l lg:pl-12" style={{ borderColor: "#F0A500" }}>
+          <div className="lg:border-l lg:pl-12" style={{ borderColor: "var(--amber)", borderLeftWidth: 2 }}>
             {[
               "I kept seeing the same thing — people doing everything they were told, following programmes for a few weeks, then falling off because life got in the way. Not because they were lazy. Because the programme was never designed for a person with a full-time job, a family, and actual stress.",
-              "My background covers exercise science, yoga therapy, and nutrition coaching. But what shapes how I coach is simpler: I build plans around real life, not ideal conditions.",
-              "Train With Nagz is deliberately small. I don't take on hundreds of clients. I take on people I can genuinely help — and I stay involved every step of the way until we get there.",
+              "My background covers exercise science, yoga therapy, and nutrition coaching. But the thing that actually shapes how I coach is simpler: I build plans around real life, not ideal conditions. Whatever you have — in terms of time, equipment, and energy — is what we work with.",
+              "Train With Nagz is deliberately small. I don't take on hundreds of clients. I take on people I can genuinely help — and I stay directly involved every step of the way until we actually get there.",
             ].map((p, i) => (
               <FadeUp key={i} delay={i * 0.1}>
-                <p className="mb-6 text-[17px] leading-relaxed" style={{ color: "#3a3a3a", fontFamily: "DM Sans, sans-serif" }}>{p}</p>
+                <p className="mb-7" style={{ color: "var(--fog)", fontFamily: body, fontWeight: 400, fontSize: 17, lineHeight: 1.75 }}>
+                  {p}
+                </p>
               </FadeUp>
             ))}
             <FadeUp delay={0.4} className="mt-8">
-              <ImagePlaceholder id="IMG-05" description="Candid Nagz at desk reviewing notes, coaching mode, warm side light" aspect="16/9" tone="amber" />
+              <ImagePlaceholder
+                id="IMG-05"
+                description="Candid Nagz at desk reviewing notes, coaching mode, warm side light"
+                height="320px"
+                tone="chalk"
+              />
             </FadeUp>
           </div>
         </div>
       </Section>
 
-      {/* PHILOSOPHY */}
-      <Section bg="dark">
+      {/* S3 — PHILOSOPHY */}
+      <Section bg="ink-2">
         <FadeUp className="text-center max-w-3xl mx-auto">
-          <EyebrowLabel variant="gold">How I Work</EyebrowLabel>
-          <h2 className="mt-5 font-extrabold text-white leading-[1.05]" style={{ fontFamily: "Syne, sans-serif", fontSize: "clamp(2.2rem, 4vw, 3.25rem)" }}>
-            No Templates. No Guesswork.<br />Just a Plan That Fits You.
+          <EyebrowLabel variant="amber">How I Work</EyebrowLabel>
+          <h2 className="mt-6" style={{ fontFamily: display, fontSize: "clamp(48px, 7vw, 72px)", lineHeight: 0.95, color: "var(--snow)" }}>
+            NO TEMPLATES.<br />NO GUESSWORK.<br /><span style={{ color: "var(--amber)" }}>JUST A PLAN THAT FITS YOU.</span>
           </h2>
         </FadeUp>
 
         <div className="mt-16 grid md:grid-cols-3 gap-6">
           {[
-            { icon: "✓", t: "I Keep It Simple", b: "Complicated plans don't survive a busy week. Everything I build is as simple as possible while still being effective." },
-            { icon: "↻", t: "I Adjust Every Week", b: "Check-ins aren't tick-boxes. I look at your numbers, your feedback, what's working — and change whatever needs changing. Immediately." },
-            { icon: "◉", t: "I Look at the Whole Picture", b: "Sleep, stress, energy — these affect results more than most coaches realise. My yoga therapy background means we actually address this." },
+            { Icon: CheckCircle, t: "I Keep It Simple", b: "Complicated plans don't survive a busy week. Everything is as simple as possible while still working. You'll know exactly what to do, when, and why." },
+            { Icon: RefreshCw, t: "I Adjust Every Week", b: "Check-ins aren't morale boosts. I look at your numbers and your feedback — and change whatever needs changing. Immediately. The plan evolves with you, not against you." },
+            { Icon: User, t: "I Look at the Whole Picture", b: "Sleep, stress, and cortisol affect your results more than most people realise. My yoga therapy background means we actually address these things — instead of ignoring them and wondering why the diet isn't working." },
           ].map((c, i) => (
             <FadeUp key={c.t} delay={i * 0.1}>
-              <motion.div whileHover={{ y: -4 }} className="p-7 h-full" style={{ backgroundColor: "#1A1A1A", borderRadius: 12, borderTop: "2px solid #F0A500" }}>
-                <div className="flex items-center justify-center w-12 h-12 text-2xl" style={{ color: "#F0A500", border: "1px solid #F0A500", borderRadius: "50%" }}>
-                  {c.icon}
-                </div>
-                <h3 className="mt-5 text-xl font-bold text-white" style={{ fontFamily: "Syne, sans-serif" }}>{c.t}</h3>
-                <p className="mt-3 leading-relaxed" style={{ color: "#F0EBE1", fontFamily: "DM Sans, sans-serif" }}>{c.b}</p>
-              </motion.div>
+              <div
+                className="p-9 h-full"
+                style={{
+                  backgroundColor: "var(--ink-3)",
+                  borderTop: "2px solid var(--amber)",
+                  borderRadius: 0,
+                }}
+              >
+                <c.Icon size={24} style={{ color: "var(--amber)" }} />
+                <h3 className="mt-5" style={{ fontFamily: body, fontWeight: 700, fontSize: 18, color: "var(--snow)" }}>
+                  {c.t}
+                </h3>
+                <p className="mt-3" style={{ fontFamily: body, fontWeight: 400, fontSize: 15, color: "var(--fog)", lineHeight: 1.7 }}>
+                  {c.b}
+                </p>
+              </div>
             </FadeUp>
           ))}
         </div>
       </Section>
 
-      {/* CREDENTIALS */}
-      <Section bg="white">
-        <div className="grid lg:grid-cols-[1fr_1.3fr] gap-12 lg:gap-16">
+      {/* S4 — CREDENTIALS */}
+      <Section bg="chalk">
+        <div className="grid lg:grid-cols-[0.7fr_1.3fr] gap-12 lg:gap-16">
           <FadeUp>
-            <EyebrowLabel variant="blue">Background</EyebrowLabel>
-            <h2 className="mt-5 font-bold leading-[1.05]" style={{ color: "#141414", fontFamily: "Syne, sans-serif", fontSize: "clamp(2rem, 4vw, 3rem)" }}>
-              What I'm Trained In.
+            <EyebrowLabel variant="cobalt">Background</EyebrowLabel>
+            <h2 className="mt-6" style={{ fontFamily: display, fontSize: "clamp(48px, 6vw, 64px)", lineHeight: 0.95, color: "var(--ink)" }}>
+              WHAT I'M TRAINED IN.
             </h2>
           </FadeUp>
-          <div className="space-y-6">
+          <div className="space-y-8">
             {[
-              { t: "Certified Personal Trainer", b: "Accredited qualification in training programme design and delivery." },
-              { t: "Yoga Therapy Practitioner", b: "Applied to recovery, stress management, and hormonal health in clients." },
-              { t: "Nutrition & TDEE Coach", b: "Evidence-based nutrition strategy. No fad diets, no guesswork." },
-              { t: "12-Week Coaching System", b: "Structured, tracked, and adjusted throughout the full programme." },
+              { t: "Certified Personal Trainer", b: "Qualified in training programme design and delivery. Every session and every week is purpose-built." },
+              { t: "Yoga Therapy Practitioner", b: "Applied to recovery, stress management, and hormonal health. This is where most coaching programmes fall short." },
+              { t: "Nutrition & TDEE Coach", b: "Evidence-based nutrition strategy only. No fad diets, no elimination protocols, no pseudoscience." },
+              { t: "12-Week Coaching System", b: "A structured, tracked, and weekly-adjusted programme with a defined start and measurable finish." },
             ].map((b, i) => (
               <FadeUp key={b.t} delay={i * 0.08}>
-                <div className="pl-5" style={{ borderLeft: "3px solid #1E6FD9" }}>
-                  <h3 className="text-lg font-bold" style={{ color: "#141414", fontFamily: "Syne, sans-serif" }}>{b.t}</h3>
-                  <p className="mt-2" style={{ color: "#3a3a3a", fontFamily: "DM Sans, sans-serif" }}>{b.b}</p>
+                <div style={{ borderLeft: "3px solid var(--cobalt)", paddingLeft: 24 }}>
+                  <h3 style={{ fontFamily: body, fontWeight: 700, fontSize: 17, color: "var(--ink)" }}>{b.t}</h3>
+                  <p className="mt-1.5" style={{ fontFamily: body, fontWeight: 400, fontSize: 15, color: "var(--fog)", lineHeight: 1.7 }}>
+                    {b.b}
+                  </p>
                 </div>
               </FadeUp>
             ))}
@@ -119,19 +144,28 @@ function AboutPage() {
         </div>
       </Section>
 
-      {/* CTA */}
-      <Section bg="dark" className="text-center">
-        <FadeUp className="max-w-3xl mx-auto">
-          <EyebrowLabel variant="gold">Let's Talk</EyebrowLabel>
-          <h2 className="mt-6 font-extrabold text-white leading-[1.05]" style={{ fontFamily: "Syne, sans-serif", fontSize: "clamp(2.2rem, 4vw, 3.25rem)" }}>
-            If This Sounds Like<br />What You've Been Looking For —<br />
-            <span style={{ color: "#F0A500", fontSize: "0.7em" }}>Let's find out in 20 minutes.</span>
-          </h2>
-          <div className="mt-10">
-            <GoldButton to="/landing" size="lg">Book a Free Call →</GoldButton>
-          </div>
-        </FadeUp>
-      </Section>
+      {/* S5 — CTA */}
+      <section className="relative overflow-hidden" style={{ backgroundColor: "var(--ink)", padding: "140px 24px" }}>
+        <div
+          aria-hidden
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(232,147,10,0.05) 0%, transparent 70%)" }}
+        />
+        <div className="relative mx-auto max-w-[720px] text-center">
+          <FadeUp>
+            <EyebrowLabel variant="amber">Let's Talk</EyebrowLabel>
+            <h2 className="mt-6" style={{ fontFamily: display, fontSize: "clamp(48px, 7vw, 80px)", lineHeight: 0.95, color: "var(--snow)" }}>
+              IF THIS SOUNDS LIKE<br />WHAT YOU'VE BEEN<br />LOOKING FOR —
+            </h2>
+            <p className="mt-4" style={{ fontFamily: display, fontSize: "clamp(28px, 4vw, 40px)", color: "var(--amber)", lineHeight: 1 }}>
+              Let's find out in 20 minutes.
+            </p>
+            <div className="mt-10">
+              <AmberButton to="/landing" size="lg">Book a Free Call</AmberButton>
+            </div>
+          </FadeUp>
+        </div>
+      </section>
     </>
   );
 }

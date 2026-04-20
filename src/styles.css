@@ -30,73 +30,63 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* TWN brand tokens */
-  --color-bg-dark: var(--bg-dark);
-  --color-bg-deeper: var(--bg-deeper);
-  --color-card-dark: var(--card-dark);
-  --color-bg-white: var(--bg-white);
-  --color-card-white: var(--card-white);
-  --color-gold: var(--gold);
-  --color-gold-hover: var(--gold-hover);
-  --color-blue: var(--blue);
-  --color-text-on-dark: var(--text-on-dark);
-  --color-text-on-white: var(--text-on-white);
-  --color-muted-text: var(--muted-text);
-  --color-border-dark: var(--border-dark);
-  --color-border-light: var(--border-light);
+  /* TWN brand palette */
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-chalk: var(--chalk);
+  --color-chalk-2: var(--chalk-2);
+  --color-chalk-3: var(--chalk-3);
+  --color-amber: var(--amber);
+  --color-amber-2: var(--amber-2);
+  --color-cobalt: var(--cobalt);
+  --color-snow: var(--snow);
+  --color-fog: var(--fog);
+  --color-fog-2: var(--fog-2);
 
-  --font-display: "Syne", sans-serif;
-  --font-body: "DM Sans", sans-serif;
-}
-
-@layer base {
-  @font-face {
-    font-family: "Syne";
-    font-style: normal;
-    font-weight: 400 800;
-    font-display: swap;
-    src: url("https://fonts.gstatic.com/s/syne/v22/8vIS7w4qzmVxsWxjBZRjr0FKM_04uT6k.woff2") format("woff2");
-  }
+  --font-display: "Bebas Neue", sans-serif;
+  --font-body: "Manrope", sans-serif;
 }
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0rem;
 
   /* TWN palette */
-  --bg-dark: #0F0F0F;
-  --bg-deeper: #0A0A0A;
-  --card-dark: #1A1A1A;
-  --bg-white: #FFFFFF;
-  --card-white: #F7F5F2;
-  --gold: #F0A500;
-  --gold-hover: #FFBF47;
-  --blue: #1E6FD9;
-  --text-on-dark: #F0EBE1;
-  --text-on-white: #141414;
-  --muted-text: #888880;
-  --border-dark: #2A2A2A;
-  --border-light: #E5E0D8;
+  --ink: #0C0C0C;
+  --ink-2: #141414;
+  --ink-3: #1E1E1E;
+  --ink-4: #2C2C2C;
+  --chalk: #FFFFFF;
+  --chalk-2: #F5F2EE;
+  --chalk-3: #E8E4DF;
+  --amber: #E8930A;
+  --amber-2: #F5A623;
+  --cobalt: #1B5FD4;
+  --snow: #F0EBE3;
+  --fog: #7A7570;
+  --fog-2: #4A4642;
 
-  /* shadcn baseline (mapped to brand) */
-  --background: #0F0F0F;
-  --foreground: #F0EBE1;
-  --card: #1A1A1A;
-  --card-foreground: #F0EBE1;
-  --popover: #1A1A1A;
-  --popover-foreground: #F0EBE1;
-  --primary: #F0A500;
-  --primary-foreground: #0A0A0A;
-  --secondary: #1A1A1A;
-  --secondary-foreground: #F0EBE1;
-  --muted: #1A1A1A;
-  --muted-foreground: #888880;
-  --accent: #1E6FD9;
+  /* shadcn baseline mapped to brand */
+  --background: #0C0C0C;
+  --foreground: #F0EBE3;
+  --card: #1E1E1E;
+  --card-foreground: #F0EBE3;
+  --popover: #1E1E1E;
+  --popover-foreground: #F0EBE3;
+  --primary: #E8930A;
+  --primary-foreground: #0C0C0C;
+  --secondary: #1E1E1E;
+  --secondary-foreground: #F0EBE3;
+  --muted: #1E1E1E;
+  --muted-foreground: #7A7570;
+  --accent: #1B5FD4;
   --accent-foreground: #FFFFFF;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: #FFFFFF;
-  --border: #2A2A2A;
-  --input: #2A2A2A;
-  --ring: #F0A500;
+  --border: #2C2C2C;
+  --input: #2C2C2C;
+  --ring: #E8930A;
 }
 
 @layer base {
@@ -109,65 +99,24 @@
   }
 
   body {
-    background-color: var(--color-bg-dark);
-    color: var(--color-text-on-dark);
+    background-color: var(--color-ink);
+    color: var(--color-snow);
     font-family: var(--font-body);
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
 }
 
-@utility eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-display);
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-weight: 700;
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
 }
 
-@utility eyebrow-gold {
-  color: var(--gold);
-}
-@utility eyebrow-blue {
-  color: var(--blue);
-}
-
-@utility btn-gold {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: var(--gold);
-  color: #0A0A0A;
-  font-family: var(--font-body);
-  font-weight: 600;
-  padding: 0.95rem 1.6rem;
-  border-radius: 0;
-  transition: all 0.2s ease;
-  border: 1px solid var(--gold);
-}
-@utility btn-gold-hover {
-  background-color: var(--gold-hover);
-  border-color: var(--gold-hover);
-}
-
-@utility btn-outline-gold {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: transparent;
-  color: var(--gold);
-  border: 1px solid var(--gold);
-  padding: 0.95rem 1.6rem;
-  font-weight: 600;
-  border-radius: 0;
-  transition: all 0.2s ease;
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
 }

@@ -17,8 +17,6 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const TONE_DARK = { bgClass: "", textColor: "#F0EBE1" };
-
 function TrustStrip() {
   const items = ["1-on-1 Coaching", "No Crash Diets", "Built For Busy Schedules", "12-Week System"];
   return (

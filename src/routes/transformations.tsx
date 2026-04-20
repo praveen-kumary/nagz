@@ -26,22 +26,22 @@ const clients = [
 ];
 
 function CountUp({ value }: { value: string }) {
-  // Parse leading numeric portion if present
   const match = value.match(/^([\d.]+)(.*)$/);
-  if (!match) return <>{value}</>;
-  const num = parseFloat(match[1]);
-  const suffix = match[2];
+  const num = match ? parseFloat(match[1]) : 0;
+  const suffix = match ? match[2] : "";
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const mv = useMotionValue(0);
   const rounded = useTransform(mv, (v) => (Number.isInteger(num) ? Math.round(v).toString() : v.toFixed(1)));
 
   useEffect(() => {
-    if (inView) {
+    if (inView && match) {
       const controls = animate(mv, num, { duration: 1.4, ease: [0.22, 1, 0.36, 1] });
       return () => controls.stop();
     }
-  }, [inView, mv, num]);
+  }, [inView, mv, num, match]);
+
+  if (!match) return <>{value}</>;
 
   return (
     <span ref={ref}>

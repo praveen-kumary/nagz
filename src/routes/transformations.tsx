@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { motion, useInView, useMotionValue, useTransform, animate } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { EyebrowLabel } from "../components/EyebrowLabel";
-import { GoldButton } from "../components/Buttons";
+import { AmberButton } from "../components/Buttons";
 import { Section, FadeUp } from "../components/Section";
 import { BeforeAfterPlaceholder } from "../components/ImagePlaceholder";
 
@@ -18,11 +18,14 @@ export const Route = createFileRoute("/transformations")({
   component: TransformationsPage,
 });
 
+const display = "Bebas Neue, sans-serif";
+const body = "Manrope, sans-serif";
+
 const clients = [
-  { name: "Rahul, 34", job: "Senior Manager, Bengaluru", city: "Bengaluru", result: "Lost 11kg", quote: "I work 60-hour weeks. Nagz built everything around that. I didn't change my life — I just finally had a plan that worked within it.", note: "Still maintaining at 8 months" },
-  { name: "Priya, 31", job: "Startup Founder, Mumbai", city: "Mumbai", result: "Lost 7.5kg", quote: "Three years of trying different things. Twelve weeks of this. The difference was that the plan was actually mine.", note: "12 weeks" },
-  { name: "Arjun, 38", job: "Finance Director, Hyderabad", city: "Hyderabad", result: "Lost 9kg", quote: "I'd never had a coach who looked at my check-in data and actually changed the plan. That's what made the difference.", note: "Extended to second cycle" },
-  { name: "Meera, 29", job: "Product Lead, Pune", city: "Pune", result: "Lost 6kg", quote: "Nagz figured out in week 1 that my sleep and stress were the real problem. No one had ever looked at that before.", note: "12 weeks" },
+  { name: "Rahul, 34", role: "Senior Manager", city: "Bengaluru", result: "LOST 11KG", quote: "I work 60-hour weeks. Nagz built everything around that. I didn't change my life — I just finally had a plan that worked within it.", note: "Still maintaining at 8 months" },
+  { name: "Priya, 31", role: "Startup Founder", city: "Mumbai", result: "LOST 7.5KG", quote: "Three years of trying different things. Twelve weeks of this. The difference was that the plan was actually mine, not a template with my name on it.", note: "12 Weeks" },
+  { name: "Arjun, 38", role: "Finance Director", city: "Hyderabad", result: "LOST 9KG", quote: "I'd never had a coach who looked at my check-in data and actually changed the plan based on it. That's what I'd been missing for years.", note: "Extended to second cycle" },
+  { name: "Meera, 29", role: "HR Lead", city: "Pune", result: "LOST 6KG", quote: "Nagz figured out in week 1 that my sleep and stress were the real problem. No one had ever actually looked at that before.", note: "12 Weeks" },
 ];
 
 function CountUp({ value }: { value: string }) {
@@ -51,62 +54,96 @@ function CountUp({ value }: { value: string }) {
   );
 }
 
+function TransformationCard({ c, light }: { c: typeof clients[number]; light: boolean }) {
+  const cardBg = light ? "var(--chalk-2)" : "var(--ink-3)";
+  const cardBorder = light ? "var(--chalk-3)" : "var(--ink-4)";
+  const titleColor = light ? "var(--ink)" : "var(--snow)";
+  const quoteColor = light ? "var(--fog-2)" : "var(--fog)";
+  const tagBg = light ? "rgba(27,95,212,0.08)" : "rgba(27,95,212,0.1)";
+
+  return (
+    <motion.article
+      whileHover={{ y: -6 }}
+      transition={{ duration: 0.25 }}
+      className="h-full"
+      style={{
+        backgroundColor: cardBg,
+        border: `1px solid ${cardBorder}`,
+        borderRadius: 0,
+        overflow: "hidden",
+      }}
+    >
+      <BeforeAfterPlaceholder name={c.name.split(",")[0]} city={c.city} result={c.result} />
+      <div className="p-8">
+        <div style={{ fontFamily: display, fontSize: 56, color: "var(--amber)", lineHeight: 1 }}>{c.result}</div>
+        <div className="mt-2" style={{ fontFamily: body, fontWeight: 700, fontSize: 16, color: titleColor }}>
+          {c.name} — {c.role}
+        </div>
+        <span
+          className="inline-block mt-3 uppercase"
+          style={{
+            backgroundColor: tagBg,
+            color: "var(--cobalt)",
+            border: "1px solid rgba(27,95,212,0.2)",
+            fontFamily: body,
+            fontSize: 10,
+            letterSpacing: "0.14em",
+            fontWeight: 700,
+            padding: "4px 12px",
+            borderRadius: 100,
+          }}
+        >
+          {c.city} · 12 Weeks
+        </span>
+        <p
+          className="mt-5 italic"
+          style={{
+            fontFamily: body,
+            fontWeight: 300,
+            fontSize: 15,
+            color: quoteColor,
+            lineHeight: 1.75,
+            borderLeft: `2px solid ${cardBorder}`,
+            paddingLeft: 16,
+          }}
+        >
+          {c.quote}
+        </p>
+        <p className="mt-4 uppercase" style={{ fontFamily: body, fontSize: 11, letterSpacing: "0.16em", color: "var(--fog)", fontWeight: 500 }}>
+          {c.note}
+        </p>
+      </div>
+    </motion.article>
+  );
+}
+
 function TransformationsPage() {
   return (
     <>
-      {/* HERO */}
-      <section className="pt-36 pb-16 md:pt-44 md:pb-20 text-center" style={{ backgroundColor: "#0F0F0F" }}>
+      {/* S1 — HERO */}
+      <section className="pt-32 md:pt-40 pb-16 md:pb-20 text-center" style={{ backgroundColor: "var(--ink)" }}>
         <div className="mx-auto max-w-4xl px-6">
           <FadeUp>
-            <EyebrowLabel variant="gold">Client Results</EyebrowLabel>
-            <h1 className="mt-6 font-extrabold text-white leading-[1.02]" style={{ fontFamily: "Syne, sans-serif", fontSize: "clamp(2.5rem, 6vw, 4rem)" }}>
-              What 12 Weeks Looks Like<br />
-              <span style={{ color: "#F0A500" }}>When the Plan Fits Your Life.</span>
+            <EyebrowLabel variant="amber">Client Results</EyebrowLabel>
+            <h1 className="mt-6" style={{ fontFamily: display, fontSize: "clamp(56px, 9vw, 110px)", lineHeight: 0.95, color: "var(--snow)" }}>
+              WHAT 12 WEEKS<br />LOOKS LIKE WHEN THE<br /><span style={{ color: "var(--amber)" }}>PLAN FITS YOUR LIFE.</span>
             </h1>
-            <p className="mt-7 text-lg" style={{ color: "#888880", fontFamily: "DM Sans, sans-serif" }}>
-              Working professionals with full-time jobs, real stress, and a history of falling off programmes. Not people who had the luxury of making fitness their whole focus.
+            <p className="mt-7 mx-auto max-w-2xl" style={{ color: "var(--fog)", fontFamily: body, fontWeight: 300, fontSize: 18, lineHeight: 1.7 }}>
+              Working professionals with full-time jobs, real stress, and a history of falling off programmes. Not people who made fitness their full-time focus.
             </p>
           </FadeUp>
         </div>
       </section>
 
-      {/* CARDS — alternating bg per row */}
+      {/* S2 — CARDS, alternating bg per row */}
       {[0, 2].map((rowStart) => {
         const isDark = rowStart === 0;
-        const bg = isDark ? "#0F0F0F" : "#FFFFFF";
-        const titleColor = isDark ? "#FFFFFF" : "#141414";
-        const cardBg = isDark ? "#1A1A1A" : "#F7F5F2";
-        const cardBorder = isDark ? "#2A2A2A" : "#E5E0D8";
-        const quoteColor = isDark ? "#888880" : "#3a3a3a";
         return (
-          <section key={rowStart} style={{ backgroundColor: bg }} className="py-16 md:py-20">
-            <div className="mx-auto max-w-7xl px-6 grid md:grid-cols-2 gap-8">
+          <section key={rowStart} style={{ backgroundColor: isDark ? "var(--ink-2)" : "var(--chalk)" }} className="py-16 md:py-24 px-6 md:px-20">
+            <div className="mx-auto max-w-7xl grid md:grid-cols-2 gap-6">
               {clients.slice(rowStart, rowStart + 2).map((c, i) => (
                 <FadeUp key={c.name} delay={i * 0.1}>
-                  <motion.div
-                    whileHover={{ y: -6 }}
-                    className="p-1 h-full transition-shadow"
-                    style={{ backgroundColor: cardBg, border: `1px solid ${cardBorder}`, borderRadius: 16, boxShadow: isDark ? "none" : "0 4px 24px rgba(0,0,0,0.06)" }}
-                  >
-                    <BeforeAfterPlaceholder name={c.name.split(",")[0]} city={c.city} result={c.result} />
-                    <div className="p-7">
-                      <div className="font-extrabold leading-none" style={{ color: "#F0A500", fontFamily: "Syne, sans-serif", fontSize: "2.5rem" }}>
-                        {c.result}
-                      </div>
-                      <div className="mt-3 text-lg font-medium" style={{ color: titleColor, fontFamily: "DM Sans, sans-serif" }}>
-                        {c.name} — {c.job}
-                      </div>
-                      <span className="inline-block mt-3 text-[0.65rem] uppercase tracking-[0.16em] px-3 py-1 rounded-full" style={{ backgroundColor: "rgba(30,111,217,0.15)", color: isDark ? "#7AB0F5" : "#1E6FD9", fontFamily: "Syne, sans-serif" }}>
-                        12 Weeks · 1-on-1 Coaching
-                      </span>
-                      <p className="mt-5 italic leading-relaxed" style={{ color: quoteColor, fontFamily: "DM Sans, sans-serif" }}>
-                        "{c.quote}"
-                      </p>
-                      <p className="mt-4 text-xs uppercase tracking-[0.14em]" style={{ color: "#888880", fontFamily: "DM Sans, sans-serif" }}>
-                        {c.city} · {c.note}
-                      </p>
-                    </div>
-                  </motion.div>
+                  <TransformationCard c={c} light={!isDark} />
                 </FadeUp>
               ))}
             </div>
@@ -114,42 +151,42 @@ function TransformationsPage() {
         );
       })}
 
-      {/* STATS */}
-      <Section bg="dark">
+      {/* S3 — STATS */}
+      <Section bg="ink">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-y-12 md:gap-y-0 relative">
           {[
-            { v: "7–12kg", label: "Average fat lost per cycle", isCount: false },
-            { v: "3", suffix: "x", label: "Max weekly training sessions", isCount: true },
-            { v: "Week 1", label: "When most clients feel the first shift", isCount: false },
-            { v: "Most", label: "Clients who extend to a second cycle", isCount: false },
+            { v: "7–12KG", label: "Average fat lost per 12-week cycle", isCount: false },
+            { v: "3", suffix: "X", label: "Max training sessions most clients do per week", isCount: true },
+            { v: "WEEK 1", label: "When most clients feel the first real shift", isCount: false },
+            { v: "HIGH", label: "Percentage who extend to a second cycle", isCount: false },
           ].map((s, i) => (
             <FadeUp key={s.label} delay={i * 0.1} className="relative text-center px-4">
-              <div className="font-extrabold leading-none" style={{ color: "#F0A500", fontFamily: "Syne, sans-serif", fontSize: "clamp(2.75rem, 6vw, 4.5rem)" }}>
+              <div style={{ fontFamily: display, fontSize: "clamp(56px, 9vw, 96px)", color: "var(--amber)", lineHeight: 1 }}>
                 {s.isCount ? <><CountUp value={s.v} />{s.suffix}</> : s.v}
               </div>
-              <p className="mt-4 text-sm uppercase tracking-[0.14em]" style={{ color: "#888880", fontFamily: "DM Sans, sans-serif" }}>
+              <p className="mt-4 uppercase" style={{ fontFamily: body, fontWeight: 500, fontSize: 13, letterSpacing: "0.14em", color: "var(--fog)" }}>
                 {s.label}
               </p>
               {i < 3 && (
-                <div className="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 h-16 w-px" style={{ backgroundColor: "#F0A500", opacity: 0.4 }} />
+                <div className="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 h-16 w-px" style={{ backgroundColor: "var(--amber)", opacity: 0.4 }} />
               )}
             </FadeUp>
           ))}
         </div>
       </Section>
 
-      {/* CTA */}
-      <Section bg="white" className="text-center">
+      {/* S4 — CTA */}
+      <Section bg="chalk" className="text-center">
         <FadeUp className="max-w-3xl mx-auto">
-          <EyebrowLabel variant="blue">Your Turn</EyebrowLabel>
-          <h2 className="mt-6 font-bold leading-[1.05]" style={{ color: "#141414", fontFamily: "Syne, sans-serif", fontSize: "clamp(2.2rem, 4vw, 3.25rem)" }}>
-            Every One of These Clients<br />Was Exactly Where You Are Now.
+          <EyebrowLabel variant="cobalt">Your Turn</EyebrowLabel>
+          <h2 className="mt-6" style={{ fontFamily: display, fontSize: "clamp(48px, 7vw, 72px)", lineHeight: 0.95, color: "var(--ink)" }}>
+            EVERY ONE OF THESE<br />CLIENTS WAS EXACTLY<br />WHERE YOU ARE NOW.
           </h2>
-          <p className="mt-6 text-lg" style={{ color: "#3a3a3a", fontFamily: "DM Sans, sans-serif" }}>
+          <p className="mt-7 mx-auto max-w-2xl" style={{ color: "var(--fog)", fontFamily: body, fontWeight: 400, fontSize: 18, lineHeight: 1.7 }}>
             Skeptical. Busy. Had tried other things. One conversation made the difference. Let's have yours.
           </p>
           <div className="mt-10">
-            <GoldButton to="/landing" size="lg">Book Your Free Call →</GoldButton>
+            <AmberButton to="/landing" size="lg">Book Your Free Call</AmberButton>
           </div>
         </FadeUp>
       </Section>

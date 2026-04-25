@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Train With Nagz</title>
+  <meta name="description" content="Get in touch with Coach Nagz. Whether it's a question or you're ready to start — reach out.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- AURORA BACKGROUND -->
+  <div class="aurora-wrap">
+    <div class="aurora-orb aurora-orb--blue"></div>
+    <div class="aurora-orb aurora-orb--orange"></div>
+    <div class="aurora-orb aurora-orb--yellow"></div>
+  </div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="assests/logo.svg" alt="TWN Logo">
+      </a>
+      <nav class="nav__links">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="about.html" class="nav__link">About</a>
+        <a href="transformations.html" class="nav__link">Transformations</a>
+        <a href="contact.html" class="nav__link active">Contact</a>
+      </nav>
+      <button class="nav__burger" id="nav-burger" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="nav__mobile" id="nav-mobile">
+      <a href="index.html" class="nav__link">Home</a>
+      <a href="about.html" class="nav__link">About</a>
+      <a href="transformations.html" class="nav__link">Transformations</a>
+      <a href="contact.html" class="nav__link active">Contact</a>
+      <a href="landing.html" class="btn btn--orange" style="margin-top:16px;">Book Free Call</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1 — HERO -->
+    <section class="section" style="padding-top:160px; padding-bottom:60px; position:relative;">
+      <div class="page-hero-bg" style="background-image:url('assests/nagz-training.webp');"></div>
+      <div class="container text-center reveal">
+        <h1 class="t-display" style="color:#ffffff;">Reach Out.</h1>
+        <p class="t-body-lg" style="margin-top:24px; max-width:600px; margin-left:auto; margin-right:auto;">
+          Whether you have a specific question about the coaching program or you're ready to get started — I'm here.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2 — CONTACT INFO & FORM -->
+    <section class="section" style="padding-top:40px;">
+      <div class="container">
+        <div class="split">
+          
+          <div class="reveal">
+            <h2 class="t-h2" style="color:#ffffff; margin-bottom:24px;">Direct Contact</h2>
+            <p class="t-body" style="margin-bottom:40px;">I personally manage all client communications. You won't be speaking to an assistant.</p>
+            
+            <div style="margin-bottom:32px;">
+              <span class="t-label">Email</span>
+              <a href="mailto:hello@trainwithnagz.com" class="t-h3" style="color:#ffffff;">hello@trainwithnagz.com</a>
+            </div>
+            
+            <div style="margin-bottom:32px;">
+              <span class="t-label">Instagram</span>
+              <a href="https://instagram.com/trainwithnagz" target="_blank" class="t-h3" style="color:#ffffff;">@trainwithnagz</a>
+            </div>
+            
+            <div style="margin-bottom:48px;">
+              <span class="t-label">Response Time</span>
+              <p class="t-body">Usually within 24 hours during weekdays.</p>
+            </div>
+            
+            <div class="glass-card" style="padding:32px;">
+              <h3 class="t-h3" style="color:#ffffff; margin-bottom:16px;">Ready to Start?</h3>
+              <p class="t-body" style="margin-bottom:24px;">The fastest way to get started is to book a 20-minute discovery call so we can discuss your goals.</p>
+              <a href="landing.html" class="btn btn--outline">Book a Call Instead</a>
+            </div>
+          </div>
+          
+          <div class="glass-card reveal reveal-d1" style="background:rgba(0,0,0,0.4);">
+            <h3 class="t-h3" style="color:#ffffff; margin-bottom:24px;">Send a Message</h3>
+            
+            <form id="contact-form-el" style="display:grid; gap:20px;">
+              <div>
+                <label class="t-label" style="color:#ffffff; font-size:0.75rem;">Name</label>
+                <input type="text" required style="width:100%; padding:14px; background:rgba(0,0,0,0.5); border:1px solid var(--border); color:#fff; border-radius:8px;">
+              </div>
+              <div>
+                <label class="t-label" style="color:#ffffff; font-size:0.75rem;">Email Address</label>
+                <input type="email" required style="width:100%; padding:14px; background:rgba(0,0,0,0.5); border:1px solid var(--border); color:#fff; border-radius:8px;">
+              </div>
+              <div>
+                <label class="t-label" style="color:#ffffff; font-size:0.75rem;">Message</label>
+                <textarea required rows="5" style="width:100%; padding:14px; background:rgba(0,0,0,0.5); border:1px solid var(--border); color:#fff; border-radius:8px; resize:vertical; font-family:inherit;"></textarea>
+              </div>
+              <button type="submit" class="btn btn--orange" style="margin-top:8px;">Send Message</button>
+            </form>
+            <div id="contact-success" style="display:none; text-align:center; padding:40px 0;">
+              <h3 class="t-h3" style="color:var(--orange); margin-bottom:16px;">Message Sent</h3>
+              <p class="t-body">Thank you. I'll get back to you as soon as possible.</p>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__logo">
+        <img src="assests/logo.svg" alt="TWN Logo">
+      </div>
+      <div class="footer__links">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="about.html" class="nav__link">About</a>
+        <a href="transformations.html" class="nav__link">Transformations</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </div>
+      <p class="footer__copy">© 2026 Train With Nagz. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
